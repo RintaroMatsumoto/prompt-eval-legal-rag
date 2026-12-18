@@ -22,6 +22,8 @@
 - [x] CLI（prompt-eval / legal-eval / build-site / all / serve / mcp）
 - [x] テスト29件
 - [x] 静的ポートフォリオサイト `site/`（Cloudflare Pages 向け）
+- [x] GitHub リポジトリ公開（https://github.com/RintaroMatsumoto/prompt-eval-legal-rag）
+- [x] Cloudflare Pages 公開（https://evallab-portfolio.pages.dev/）
 - [x] ドキュメント（README / REQUIREMENTS_MAP / PLAN）
 
 ## Phase 2 — 実測と評価の厚み（次）
@@ -48,7 +50,7 @@
 
 - [ ] Ollama実測値でレポート・サイトを更新
 - [ ] デモ動画（API・MCP・評価実行）と短い記事（Zenn / dev.to）
-- [ ] GitHub リポジトリ公開、Cloudflare Pages でサイト公開、README にURL追記
+- [x] GitHub リポジトリ公開、Cloudflare Pages でサイト公開、README にURL追記
 - [ ] 商談用の1枚メモ（デモ手順・想定質問）を作成
 
 ---

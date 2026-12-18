@@ -2,7 +2,9 @@
 
 2つの案件（**プロンプトエンジニア** / **リーガルテックAIエンジニア**）に対応する成果物を、**1つのリポジトリ・ローカルPC完結・無料構成**でまとめたポートフォリオです。
 
-- 公開サイト（Cloudflare Pages 向け静的サイト）: `site/`
+- 公開サイト（Cloudflare Pages）: **https://evallab-portfolio.pages.dev/**
+- GitHub リポジトリ: **https://github.com/RintaroMatsumoto/prompt-eval-legal-rag**
+- 公開サイトのソース: `site/`（`python -m evallab.cli all` で結果JSONを更新）
 - Python パッケージ: `src/evallab/`
 - テスト: `tests/`（29件）
 - 評価レポート: `reports/prompt_eval/`, `reports/legal_eval/`
@@ -190,13 +192,21 @@ curl -X POST http://127.0.0.1:8000/v1/ask \
 `site/` は依存のない静的サイトです。結果JSONは `python -m evallab.cli all` で更新されます。
 
 ```bash
-# 初回（Cloudflareにログイン済みであること）
+# 初回のみ（Pages プロジェクト作成。最新の wrangler は Workers へ委譲するため --force で直接作成）
+npx --yes wrangler@latest pages project create evallab-portfolio --production-branch main --force
+
+# デプロイ（scripts/deploy_pages.py は下記 wrangler コマンドを実行します）
 python scripts/deploy_pages.py
 # 内部では: npx wrangler pages deploy site --project-name evallab-portfolio --branch main
+
+# 評価を実測値で更新したあと
+python -m evallab.cli all --provider ollama --model <model>
+python scripts/deploy_pages.py
 ```
 
-- GitHub リポジトリ: `https://github.com/RintaroMatsumoto/prompt-eval-legal-rag`（作成後）
-- Pages プロジェクト名は `evallab-portfolio` を想定（`scripts/deploy_pages.py` で変更可能）
+- 公開URL: https://evallab-portfolio.pages.dev/
+- GitHub リポジトリ: https://github.com/RintaroMatsumoto/prompt-eval-legal-rag
+- ローカル確認: `python -m http.server 8080 -d site` → http://127.0.0.1:8080/
 
 ---
 

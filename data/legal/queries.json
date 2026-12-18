@@ -1,0 +1,21 @@
+{
+  "note": "評価用クエリ（最新版の条文を正解として付与）",
+  "queries": [
+    {"id": "Q01", "question": "委託先の選定基準と契約義務は？", "law_id": "LAW-INFO", "expected_doc_ids": ["LAW-INFO:2026:A4"]},
+    {"id": "Q02", "question": "委託先の取扱状況はどのくらいの頻度で確認する？", "law_id": "LAW-INFO", "expected_doc_ids": ["LAW-INFO:2026:A4"]},
+    {"id": "Q03", "question": "委託に関する記録の保存期間は？", "law_id": "LAW-INFO", "expected_doc_ids": ["LAW-INFO:2026:A6"]},
+    {"id": "Q04", "question": "重要社内情報の定義を教えてください", "law_id": "LAW-INFO", "expected_doc_ids": ["LAW-INFO:2026:A2"]},
+    {"id": "Q05", "question": "管理責任者と管理規程について定めている条文は？", "law_id": "LAW-INFO", "expected_doc_ids": ["LAW-INFO:2026:A3"]},
+    {"id": "Q06", "question": "罰金の上限はいくらですか", "law_id": "LAW-INFO", "expected_doc_ids": ["LAW-INFO:2026:A5"]},
+    {"id": "Q07", "question": "情報漏えい防止の目的は？", "law_id": "LAW-INFO", "expected_doc_ids": ["LAW-INFO:2026:A1"]},
+    {"id": "Q08", "question": "研究データの定義に含まれるものは？", "law_id": "LAW-RESEARCH", "expected_doc_ids": ["LAW-RESEARCH:2026:A2"]},
+    {"id": "Q09", "question": "データ管理計画で定める事項は？", "law_id": "LAW-RESEARCH", "expected_doc_ids": ["LAW-RESEARCH:2026:A3"]},
+    {"id": "Q10", "question": "機密性の高い研究データのアクセス制限について", "law_id": "LAW-RESEARCH", "expected_doc_ids": ["LAW-RESEARCH:2026:A5"]},
+    {"id": "Q11", "question": "研究データを公開するとき何を明示する必要がある？", "law_id": "LAW-RESEARCH", "expected_doc_ids": ["LAW-RESEARCH:2026:A4"]},
+    {"id": "Q12", "question": "研究データの利活用と共有の目的は？", "law_id": "LAW-RESEARCH", "expected_doc_ids": ["LAW-RESEARCH:2026:A1"]},
+    {"id": "Q13", "question": "作業環境の点検の頻度と記録の義務は？", "law_id": "LAW-SAFETY", "expected_doc_ids": ["LAW-SAFETY:2026:A2"]},
+    {"id": "Q14", "question": "安全衛生教育はいつ実施する必要がある？", "law_id": "LAW-SAFETY", "expected_doc_ids": ["LAW-SAFETY:2026:A4"]},
+    {"id": "Q15", "question": "点検記録の保存期間は？", "law_id": "LAW-SAFETY", "expected_doc_ids": ["LAW-SAFETY:2026:A5"]},
+    {"id": "Q16", "question": "労働者は安全装置をどう扱うべき？", "law_id": "LAW-SAFETY", "expected_doc_ids": ["LAW-SAFETY:2026:A3"]}
+  ]
+}

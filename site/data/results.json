@@ -1,0 +1,107 @@
+{
+  "generated_at": "2026-12-18T00:11:55+00:00",
+  "prompt_eval": {
+    "provider": "mock",
+    "model": "mock-deterministic",
+    "n_tasks": 12,
+    "criteria": [
+      "正確な分類",
+      "緊急度の適切さ",
+      "要約の的確さ",
+      "返信の実用性",
+      "形式遵守"
+    ],
+    "variants": {
+      "v1_naive": {
+        "name": "v1: 素朴な依頼",
+        "description": "役割・形式・例示なし。入力だけを渡すベースライン。",
+        "overall_mean": 1.0,
+        "overall_ci95": [
+          1.0,
+          1.0
+        ],
+        "per_criterion": {
+          "正確な分類": 1.0,
+          "緊急度の適切さ": 1.0,
+          "要約の的確さ": 1.0,
+          "返信の実用性": 1.0,
+          "形式遵守": 1.0
+        }
+      },
+      "v2_structured": {
+        "name": "v2: 構造化指示",
+        "description": "役割、出力キー、カテゴリ/緊急度の値を明示。例示なし。",
+        "overall_mean": 4.6,
+        "overall_ci95": [
+          4.6,
+          4.6
+        ],
+        "per_criterion": {
+          "正確な分類": 5.0,
+          "緊急度の適切さ": 5.0,
+          "要約の的確さ": 4.0,
+          "返信の実用性": 4.0,
+          "形式遵守": 5.0
+        }
+      },
+      "v3_fewshot": {
+        "name": "v3: 定義＋Few-shot＋厳格な形式",
+        "description": "カテゴリ/緊急度の定義、2例のFew-shot、JSONのみの厳格指示。",
+        "overall_mean": 4.6,
+        "overall_ci95": [
+          4.6,
+          4.6
+        ],
+        "per_criterion": {
+          "正確な分類": 5.0,
+          "緊急度の適切さ": 5.0,
+          "要約の的確さ": 4.0,
+          "返信の実用性": 4.0,
+          "形式遵守": 5.0
+        }
+      }
+    },
+    "pairwise": {
+      "baseline": "v1_naive",
+      "improved": "v3_fewshot",
+      "n": 6,
+      "improved_win_rate": 1.0,
+      "position_consistency": 1.0
+    }
+  },
+  "legal_eval": {
+    "provider": "mock",
+    "model": "mock-deterministic",
+    "n_queries": 16,
+    "k": 5,
+    "retrieval": {
+      "bm25": {
+        "recall@k": 0.9375,
+        "mrr": 0.8958333333333334,
+        "ndcg@k": 0.90625,
+        "zero_hit_rate": 0.0625
+      },
+      "vector": {
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "ndcg@k": 1.0,
+        "zero_hit_rate": 0.0
+      },
+      "hybrid": {
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "ndcg@k": 1.0,
+        "zero_hit_rate": 0.0
+      }
+    },
+    "answers": {
+      "citation_valid_rate": 1.0,
+      "expected_citation_hit_rate": 1.0,
+      "retrieval_recall@k": 1.0
+    }
+  },
+  "notes": [
+    "法務コーパスは評価用に作成した架空のサンプル条文（synthetic）です。",
+    "provider=mock の数値はオフライン動作確認用です。実測は Ollama など実モデルで再実行してください。"
+  ]
+}

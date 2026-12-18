@@ -1,0 +1,1003 @@
+{
+  "provider": "mock",
+  "model": "mock-deterministic",
+  "n_queries": 16,
+  "k": 5,
+  "retrieval": {
+    "bm25": {
+      "mode": "bm25",
+      "k": 5,
+      "n": 16,
+      "recall@k": 0.9375,
+      "mrr": 0.8958333333333334,
+      "ndcg@k": 0.90625,
+      "zero_hit_rate": 0.0625,
+      "per_query": [
+        {
+          "id": "Q01",
+          "retrieved": [
+            "LAW-INFO:2026:A4"
+          ],
+          "expected": [
+            "LAW-INFO:2026:A4"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q02",
+          "retrieved": [
+            "LAW-INFO:2026:A4"
+          ],
+          "expected": [
+            "LAW-INFO:2026:A4"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q03",
+          "retrieved": [
+            "LAW-INFO:2026:A6"
+          ],
+          "expected": [
+            "LAW-INFO:2026:A6"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q04",
+          "retrieved": [
+            "LAW-INFO:2026:A2",
+            "LAW-INFO:2026:A3",
+            "LAW-INFO:2026:A1",
+            "LAW-INFO:2026:A4",
+            "LAW-INFO:2026:A5"
+          ],
+          "expected": [
+            "LAW-INFO:2026:A2"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q05",
+          "retrieved": [
+            "LAW-INFO:2026:A3"
+          ],
+          "expected": [
+            "LAW-INFO:2026:A3"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q06",
+          "retrieved": [],
+          "expected": [
+            "LAW-INFO:2026:A5"
+          ],
+          "recall@k": 0.0,
+          "mrr": 0.0,
+          "ndcg@k": 0.0,
+          "zero_hit": true
+        },
+        {
+          "id": "Q07",
+          "retrieved": [
+            "LAW-INFO:2026:A1",
+            "LAW-INFO:2026:A2"
+          ],
+          "expected": [
+            "LAW-INFO:2026:A1"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q08",
+          "retrieved": [
+            "LAW-RESEARCH:2026:A5",
+            "LAW-RESEARCH:2026:A1",
+            "LAW-RESEARCH:2026:A2",
+            "LAW-RESEARCH:2026:A4",
+            "LAW-RESEARCH:2026:A3"
+          ],
+          "expected": [
+            "LAW-RESEARCH:2026:A2"
+          ],
+          "recall@k": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@k": 0.5,
+          "zero_hit": false
+        },
+        {
+          "id": "Q09",
+          "retrieved": [
+            "LAW-RESEARCH:2026:A3",
+            "LAW-RESEARCH:2026:A5",
+            "LAW-RESEARCH:2026:A2",
+            "LAW-RESEARCH:2026:A4",
+            "LAW-RESEARCH:2026:A1"
+          ],
+          "expected": [
+            "LAW-RESEARCH:2026:A3"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q10",
+          "retrieved": [
+            "LAW-RESEARCH:2026:A5",
+            "LAW-RESEARCH:2026:A1",
+            "LAW-RESEARCH:2026:A2",
+            "LAW-RESEARCH:2026:A4",
+            "LAW-RESEARCH:2026:A3"
+          ],
+          "expected": [
+            "LAW-RESEARCH:2026:A5"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q11",
+          "retrieved": [
+            "LAW-RESEARCH:2026:A4",
+            "LAW-RESEARCH:2026:A2",
+            "LAW-RESEARCH:2026:A5",
+            "LAW-RESEARCH:2026:A1",
+            "LAW-RESEARCH:2026:A3"
+          ],
+          "expected": [
+            "LAW-RESEARCH:2026:A4"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q12",
+          "retrieved": [
+            "LAW-RESEARCH:2026:A1",
+            "LAW-RESEARCH:2026:A5",
+            "LAW-RESEARCH:2026:A4",
+            "LAW-RESEARCH:2026:A2",
+            "LAW-RESEARCH:2026:A3"
+          ],
+          "expected": [
+            "LAW-RESEARCH:2026:A1"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q13",
+          "retrieved": [
+            "LAW-SAFETY:2026:A2",
+            "LAW-SAFETY:2026:A5",
+            "LAW-SAFETY:2026:A3",
+            "LAW-SAFETY:2026:A1"
+          ],
+          "expected": [
+            "LAW-SAFETY:2026:A2"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q14",
+          "retrieved": [
+            "LAW-SAFETY:2026:A4",
+            "LAW-SAFETY:2026:A3",
+            "LAW-SAFETY:2026:A5",
+            "LAW-SAFETY:2026:A2",
+            "LAW-SAFETY:2026:A1"
+          ],
+          "expected": [
+            "LAW-SAFETY:2026:A4"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q15",
+          "retrieved": [
+            "LAW-SAFETY:2026:A5"
+          ],
+          "expected": [
+            "LAW-SAFETY:2026:A5"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q16",
+          "retrieved": [
+            "LAW-SAFETY:2026:A3",
+            "LAW-SAFETY:2026:A1"
+          ],
+          "expected": [
+            "LAW-SAFETY:2026:A3"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        }
+      ]
+    },
+    "vector": {
+      "mode": "vector",
+      "k": 5,
+      "n": 16,
+      "recall@k": 1.0,
+      "mrr": 1.0,
+      "ndcg@k": 1.0,
+      "zero_hit_rate": 0.0,
+      "per_query": [
+        {
+          "id": "Q01",
+          "retrieved": [
+            "LAW-INFO:2026:A4",
+            "LAW-INFO:2026:A6"
+          ],
+          "expected": [
+            "LAW-INFO:2026:A4"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q02",
+          "retrieved": [
+            "LAW-INFO:2026:A4",
+            "LAW-INFO:2026:A6",
+            "LAW-INFO:2026:A1",
+            "LAW-INFO:2026:A5"
+          ],
+          "expected": [
+            "LAW-INFO:2026:A4"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q03",
+          "retrieved": [
+            "LAW-INFO:2026:A6",
+            "LAW-INFO:2026:A4",
+            "LAW-INFO:2026:A1",
+            "LAW-INFO:2026:A2",
+            "LAW-INFO:2026:A5"
+          ],
+          "expected": [
+            "LAW-INFO:2026:A6"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q04",
+          "retrieved": [
+            "LAW-INFO:2026:A2",
+            "LAW-INFO:2026:A3",
+            "LAW-INFO:2026:A1",
+            "LAW-INFO:2026:A4",
+            "LAW-INFO:2026:A5"
+          ],
+          "expected": [
+            "LAW-INFO:2026:A2"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q05",
+          "retrieved": [
+            "LAW-INFO:2026:A3",
+            "LAW-INFO:2026:A4",
+            "LAW-INFO:2026:A2",
+            "LAW-INFO:2026:A1",
+            "LAW-INFO:2026:A5"
+          ],
+          "expected": [
+            "LAW-INFO:2026:A3"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q06",
+          "retrieved": [
+            "LAW-INFO:2026:A5"
+          ],
+          "expected": [
+            "LAW-INFO:2026:A5"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q07",
+          "retrieved": [
+            "LAW-INFO:2026:A1",
+            "LAW-INFO:2026:A2",
+            "LAW-INFO:2026:A3",
+            "LAW-INFO:2026:A4",
+            "LAW-INFO:2026:A5"
+          ],
+          "expected": [
+            "LAW-INFO:2026:A1"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q08",
+          "retrieved": [
+            "LAW-RESEARCH:2026:A2",
+            "LAW-RESEARCH:2026:A1",
+            "LAW-RESEARCH:2026:A5",
+            "LAW-RESEARCH:2026:A4",
+            "LAW-RESEARCH:2026:A3"
+          ],
+          "expected": [
+            "LAW-RESEARCH:2026:A2"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q09",
+          "retrieved": [
+            "LAW-RESEARCH:2026:A3",
+            "LAW-RESEARCH:2026:A5",
+            "LAW-RESEARCH:2026:A2",
+            "LAW-RESEARCH:2026:A4",
+            "LAW-RESEARCH:2026:A1"
+          ],
+          "expected": [
+            "LAW-RESEARCH:2026:A3"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q10",
+          "retrieved": [
+            "LAW-RESEARCH:2026:A5",
+            "LAW-RESEARCH:2026:A2",
+            "LAW-RESEARCH:2026:A1",
+            "LAW-RESEARCH:2026:A4",
+            "LAW-RESEARCH:2026:A3"
+          ],
+          "expected": [
+            "LAW-RESEARCH:2026:A5"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q11",
+          "retrieved": [
+            "LAW-RESEARCH:2026:A4",
+            "LAW-RESEARCH:2026:A2",
+            "LAW-RESEARCH:2026:A1",
+            "LAW-RESEARCH:2026:A3",
+            "LAW-RESEARCH:2026:A5"
+          ],
+          "expected": [
+            "LAW-RESEARCH:2026:A4"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q12",
+          "retrieved": [
+            "LAW-RESEARCH:2026:A1",
+            "LAW-RESEARCH:2026:A4",
+            "LAW-RESEARCH:2026:A5",
+            "LAW-RESEARCH:2026:A2",
+            "LAW-RESEARCH:2026:A3"
+          ],
+          "expected": [
+            "LAW-RESEARCH:2026:A1"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q13",
+          "retrieved": [
+            "LAW-SAFETY:2026:A2",
+            "LAW-SAFETY:2026:A5",
+            "LAW-SAFETY:2026:A3",
+            "LAW-SAFETY:2026:A1"
+          ],
+          "expected": [
+            "LAW-SAFETY:2026:A2"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q14",
+          "retrieved": [
+            "LAW-SAFETY:2026:A4",
+            "LAW-SAFETY:2026:A1",
+            "LAW-SAFETY:2026:A3",
+            "LAW-SAFETY:2026:A5",
+            "LAW-SAFETY:2026:A2"
+          ],
+          "expected": [
+            "LAW-SAFETY:2026:A4"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q15",
+          "retrieved": [
+            "LAW-SAFETY:2026:A5",
+            "LAW-SAFETY:2026:A2"
+          ],
+          "expected": [
+            "LAW-SAFETY:2026:A5"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q16",
+          "retrieved": [
+            "LAW-SAFETY:2026:A3",
+            "LAW-SAFETY:2026:A1",
+            "LAW-SAFETY:2026:A4",
+            "LAW-SAFETY:2026:A5",
+            "LAW-SAFETY:2026:A2"
+          ],
+          "expected": [
+            "LAW-SAFETY:2026:A3"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        }
+      ]
+    },
+    "hybrid": {
+      "mode": "hybrid",
+      "k": 5,
+      "n": 16,
+      "recall@k": 1.0,
+      "mrr": 1.0,
+      "ndcg@k": 1.0,
+      "zero_hit_rate": 0.0,
+      "per_query": [
+        {
+          "id": "Q01",
+          "retrieved": [
+            "LAW-INFO:2026:A4",
+            "LAW-INFO:2026:A6"
+          ],
+          "expected": [
+            "LAW-INFO:2026:A4"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q02",
+          "retrieved": [
+            "LAW-INFO:2026:A4",
+            "LAW-INFO:2026:A6",
+            "LAW-INFO:2026:A1",
+            "LAW-INFO:2026:A5"
+          ],
+          "expected": [
+            "LAW-INFO:2026:A4"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q03",
+          "retrieved": [
+            "LAW-INFO:2026:A6",
+            "LAW-INFO:2026:A4",
+            "LAW-INFO:2026:A1",
+            "LAW-INFO:2026:A2",
+            "LAW-INFO:2026:A5"
+          ],
+          "expected": [
+            "LAW-INFO:2026:A6"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q04",
+          "retrieved": [
+            "LAW-INFO:2026:A2",
+            "LAW-INFO:2026:A3",
+            "LAW-INFO:2026:A1",
+            "LAW-INFO:2026:A4",
+            "LAW-INFO:2026:A5"
+          ],
+          "expected": [
+            "LAW-INFO:2026:A2"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q05",
+          "retrieved": [
+            "LAW-INFO:2026:A3",
+            "LAW-INFO:2026:A4",
+            "LAW-INFO:2026:A2",
+            "LAW-INFO:2026:A1",
+            "LAW-INFO:2026:A5"
+          ],
+          "expected": [
+            "LAW-INFO:2026:A3"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q06",
+          "retrieved": [
+            "LAW-INFO:2026:A5"
+          ],
+          "expected": [
+            "LAW-INFO:2026:A5"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q07",
+          "retrieved": [
+            "LAW-INFO:2026:A1",
+            "LAW-INFO:2026:A2",
+            "LAW-INFO:2026:A3",
+            "LAW-INFO:2026:A4",
+            "LAW-INFO:2026:A5"
+          ],
+          "expected": [
+            "LAW-INFO:2026:A1"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q08",
+          "retrieved": [
+            "LAW-RESEARCH:2026:A2",
+            "LAW-RESEARCH:2026:A5",
+            "LAW-RESEARCH:2026:A1",
+            "LAW-RESEARCH:2026:A4",
+            "LAW-RESEARCH:2026:A3"
+          ],
+          "expected": [
+            "LAW-RESEARCH:2026:A2"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q09",
+          "retrieved": [
+            "LAW-RESEARCH:2026:A3",
+            "LAW-RESEARCH:2026:A5",
+            "LAW-RESEARCH:2026:A2",
+            "LAW-RESEARCH:2026:A4",
+            "LAW-RESEARCH:2026:A1"
+          ],
+          "expected": [
+            "LAW-RESEARCH:2026:A3"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q10",
+          "retrieved": [
+            "LAW-RESEARCH:2026:A5",
+            "LAW-RESEARCH:2026:A1",
+            "LAW-RESEARCH:2026:A2",
+            "LAW-RESEARCH:2026:A4",
+            "LAW-RESEARCH:2026:A3"
+          ],
+          "expected": [
+            "LAW-RESEARCH:2026:A5"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q11",
+          "retrieved": [
+            "LAW-RESEARCH:2026:A4",
+            "LAW-RESEARCH:2026:A2",
+            "LAW-RESEARCH:2026:A1",
+            "LAW-RESEARCH:2026:A5",
+            "LAW-RESEARCH:2026:A3"
+          ],
+          "expected": [
+            "LAW-RESEARCH:2026:A4"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q12",
+          "retrieved": [
+            "LAW-RESEARCH:2026:A1",
+            "LAW-RESEARCH:2026:A4",
+            "LAW-RESEARCH:2026:A5",
+            "LAW-RESEARCH:2026:A2",
+            "LAW-RESEARCH:2026:A3"
+          ],
+          "expected": [
+            "LAW-RESEARCH:2026:A1"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q13",
+          "retrieved": [
+            "LAW-SAFETY:2026:A2",
+            "LAW-SAFETY:2026:A5",
+            "LAW-SAFETY:2026:A3",
+            "LAW-SAFETY:2026:A1"
+          ],
+          "expected": [
+            "LAW-SAFETY:2026:A2"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q14",
+          "retrieved": [
+            "LAW-SAFETY:2026:A4",
+            "LAW-SAFETY:2026:A3",
+            "LAW-SAFETY:2026:A1",
+            "LAW-SAFETY:2026:A5",
+            "LAW-SAFETY:2026:A2"
+          ],
+          "expected": [
+            "LAW-SAFETY:2026:A4"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q15",
+          "retrieved": [
+            "LAW-SAFETY:2026:A5",
+            "LAW-SAFETY:2026:A2"
+          ],
+          "expected": [
+            "LAW-SAFETY:2026:A5"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        },
+        {
+          "id": "Q16",
+          "retrieved": [
+            "LAW-SAFETY:2026:A3",
+            "LAW-SAFETY:2026:A1",
+            "LAW-SAFETY:2026:A4",
+            "LAW-SAFETY:2026:A5",
+            "LAW-SAFETY:2026:A2"
+          ],
+          "expected": [
+            "LAW-SAFETY:2026:A3"
+          ],
+          "recall@k": 1.0,
+          "mrr": 1.0,
+          "ndcg@k": 1.0,
+          "zero_hit": false
+        }
+      ]
+    }
+  },
+  "answers": {
+    "provider": "mock",
+    "mode": "hybrid",
+    "top_k": 5,
+    "n": 16,
+    "citation_valid_rate": 1.0,
+    "expected_citation_hit_rate": 1.0,
+    "retrieval_recall@k": 1.0,
+    "per_query": [
+      {
+        "id": "Q01",
+        "citations": [
+          "LAW-INFO:2026:A4"
+        ],
+        "expected": [
+          "LAW-INFO:2026:A4"
+        ],
+        "citation_valid": true,
+        "expected_cited": true,
+        "retrieval_recall@k": 1.0
+      },
+      {
+        "id": "Q02",
+        "citations": [
+          "LAW-INFO:2026:A4"
+        ],
+        "expected": [
+          "LAW-INFO:2026:A4"
+        ],
+        "citation_valid": true,
+        "expected_cited": true,
+        "retrieval_recall@k": 1.0
+      },
+      {
+        "id": "Q03",
+        "citations": [
+          "LAW-INFO:2026:A6"
+        ],
+        "expected": [
+          "LAW-INFO:2026:A6"
+        ],
+        "citation_valid": true,
+        "expected_cited": true,
+        "retrieval_recall@k": 1.0
+      },
+      {
+        "id": "Q04",
+        "citations": [
+          "LAW-INFO:2026:A2"
+        ],
+        "expected": [
+          "LAW-INFO:2026:A2"
+        ],
+        "citation_valid": true,
+        "expected_cited": true,
+        "retrieval_recall@k": 1.0
+      },
+      {
+        "id": "Q05",
+        "citations": [
+          "LAW-INFO:2026:A3"
+        ],
+        "expected": [
+          "LAW-INFO:2026:A3"
+        ],
+        "citation_valid": true,
+        "expected_cited": true,
+        "retrieval_recall@k": 1.0
+      },
+      {
+        "id": "Q06",
+        "citations": [
+          "LAW-INFO:2026:A5"
+        ],
+        "expected": [
+          "LAW-INFO:2026:A5"
+        ],
+        "citation_valid": true,
+        "expected_cited": true,
+        "retrieval_recall@k": 1.0
+      },
+      {
+        "id": "Q07",
+        "citations": [
+          "LAW-INFO:2026:A1"
+        ],
+        "expected": [
+          "LAW-INFO:2026:A1"
+        ],
+        "citation_valid": true,
+        "expected_cited": true,
+        "retrieval_recall@k": 1.0
+      },
+      {
+        "id": "Q08",
+        "citations": [
+          "LAW-RESEARCH:2026:A2"
+        ],
+        "expected": [
+          "LAW-RESEARCH:2026:A2"
+        ],
+        "citation_valid": true,
+        "expected_cited": true,
+        "retrieval_recall@k": 1.0
+      },
+      {
+        "id": "Q09",
+        "citations": [
+          "LAW-RESEARCH:2026:A3"
+        ],
+        "expected": [
+          "LAW-RESEARCH:2026:A3"
+        ],
+        "citation_valid": true,
+        "expected_cited": true,
+        "retrieval_recall@k": 1.0
+      },
+      {
+        "id": "Q10",
+        "citations": [
+          "LAW-RESEARCH:2026:A5"
+        ],
+        "expected": [
+          "LAW-RESEARCH:2026:A5"
+        ],
+        "citation_valid": true,
+        "expected_cited": true,
+        "retrieval_recall@k": 1.0
+      },
+      {
+        "id": "Q11",
+        "citations": [
+          "LAW-RESEARCH:2026:A4"
+        ],
+        "expected": [
+          "LAW-RESEARCH:2026:A4"
+        ],
+        "citation_valid": true,
+        "expected_cited": true,
+        "retrieval_recall@k": 1.0
+      },
+      {
+        "id": "Q12",
+        "citations": [
+          "LAW-RESEARCH:2026:A1"
+        ],
+        "expected": [
+          "LAW-RESEARCH:2026:A1"
+        ],
+        "citation_valid": true,
+        "expected_cited": true,
+        "retrieval_recall@k": 1.0
+      },
+      {
+        "id": "Q13",
+        "citations": [
+          "LAW-SAFETY:2026:A2"
+        ],
+        "expected": [
+          "LAW-SAFETY:2026:A2"
+        ],
+        "citation_valid": true,
+        "expected_cited": true,
+        "retrieval_recall@k": 1.0
+      },
+      {
+        "id": "Q14",
+        "citations": [
+          "LAW-SAFETY:2026:A4"
+        ],
+        "expected": [
+          "LAW-SAFETY:2026:A4"
+        ],
+        "citation_valid": true,
+        "expected_cited": true,
+        "retrieval_recall@k": 1.0
+      },
+      {
+        "id": "Q15",
+        "citations": [
+          "LAW-SAFETY:2026:A5"
+        ],
+        "expected": [
+          "LAW-SAFETY:2026:A5"
+        ],
+        "citation_valid": true,
+        "expected_cited": true,
+        "retrieval_recall@k": 1.0
+      },
+      {
+        "id": "Q16",
+        "citations": [
+          "LAW-SAFETY:2026:A3"
+        ],
+        "expected": [
+          "LAW-SAFETY:2026:A3"
+        ],
+        "citation_valid": true,
+        "expected_cited": true,
+        "retrieval_recall@k": 1.0
+      }
+    ]
+  }
+}

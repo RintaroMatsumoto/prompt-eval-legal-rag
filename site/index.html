@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evallab — プロンプト評価 × 法務RAG ミニコパイロット</title>
+<meta name="description" content="プロンプト評価ワークベンチと法務RAGミニコパイロットを1つにまとめたローカルファーストのポートフォリオ。FastAPI / SQLite FTS5 / MCP / Claude Code 非依存の無料構成。">
+<meta name="theme-color" content="#0f172a">
+<meta property="og:title" content="evallab — プロンプト評価 × 法務RAG">
+<meta property="og:description" content="プロンプトの定量評価と、引用付き法務RAG・改正影響分析・API/MCP化をひとつに。ローカル完結・ゼロ円構成。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">e</span>
+      <span class="brand-text">evallab<small>prompt eval × legal RAG</small></span>
+    </a>
+    <nav class="nav" aria-label="セクション">
+      <a href="#tracks">2つの案件対応</a>
+      <a href="#results">評価結果</a>
+      <a href="#architecture">構成</a>
+      <a href="#api">API / MCP</a>
+      <a href="#start">再現手順</a>
+      <a href="#limits">限界</a>
+    </nav>
+    <a class="btn btn-ghost" href="https://github.com/RintaroMatsumoto/prompt-eval-legal-rag" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">LOCAL-FIRST PORTFOLIO · ZERO COST</p>
+        <h1>プロンプト評価と法務RAGを、<br><span class="grad">1つの実装で証明する。</span></h1>
+        <p class="lead">
+          プロンプトを「作って終わり」にせず、評価→改善→再評価のループで回すための評価ワークベンチ。
+          そして、条文検索・引用付き回答・改正影響分析・API/MCP化までを一通り実装した法務RAGミニコパイロット。
+          2つの案件に対応する成果物を、無料のOSSとローカル実行だけで完結させています。
+        </p>
+        <div class="chips" aria-label="技術スタック">
+          <span class="chip">Python 3.11+</span>
+          <span class="chip">FastAPI</span>
+          <span class="chip">pydantic</span>
+          <span class="chip">SQLite FTS5</span>
+          <span class="chip">TF-IDF / RRF</span>
+          <span class="chip">MCP</span>
+          <span class="chip">Ollama (任意)</span>
+          <span class="chip">Cloudflare Pages</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#results">評価結果を見る</a>
+          <a class="btn" href="#start">ローカルで再現する</a>
+        </div>
+      </div>
+      <aside class="terminal" aria-label="実行例">
+        <div class="terminal-bar"><span></span><span></span><span></span><em>terminal</em></div>
+<pre><code><span class="c-dim"># 依存インストール（開発用）</span>
+$ pip install -e ".[dev]"
+
+<span class="c-dim"># テスト（29件）</span>
+$ pytest -q
+<span class="c-ok">29 passed</span>
+
+<span class="c-dim"># 2つの評価を実行してサイト用データを生成</span>
+$ python -m evallab.cli all
+<span class="c-ok">[prompt-eval] tasks=12</span>
+<span class="c-ok">[legal-eval]  queries=16 k=5</span>
+
+<span class="c-dim"># API サーバ（/docs でOpenAPI）</span>
+$ python -m evallab.cli serve
+<span class="c-ok">Uvicorn running on http://127.0.0.1:8000</span></code></pre>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tracks" class="section">
+    <div class="wrap">
+      <p class="eyebrow">TWO TRACKS, ONE REPO</p>
+      <h2>どちらの案件にも、同じリポジトリで答えられる</h2>
+      <p class="section-lead">1つの評価基盤・1つのデータ設計・1つのAPIの上に、2つのユースケースを載せています。</p>
+      <div class="grid-2">
+        <article class="card track">
+          <header>
+            <span class="pill pill-blue">案件A</span>
+            <h3>プロンプトエンジニア案件（BtoB SaaS / Python）</h3>
+          </header>
+          <p class="muted">プロンプト作成・検証・AI性能の改善を、感覚ではなく評価で回せることを示します。</p>
+          <ul class="checks">
+            <li><b>プロンプト変種</b>: v1素朴 / v2構造化 / v3定義＋Few-shot＋厳格形式</li>
+            <li><b>LLM-as-a-Judge</b>: ルーブリック採点・Pairwise比較・位置入れ替え一貫性</li>
+            <li><b>Judgeの検証</b>: 人手ラベルとの一致（κ / Spearman / MAE）とバイアス検査</li>
+            <li><b>可視化</b>: 変種別スコア表・信頼区間・レポート（Markdown / JSON）</li>
+          </ul>
+          <p class="path">証拠: <code>src/evallab/judge/</code>, <code>src/evallab/prompt_eval/</code>, <code>reports/prompt_eval/</code></p>
+        </article>
+        <article class="card track">
+          <header>
+            <span class="pill pill-teal">案件B</span>
+            <h3>リーガルテックAIエンジニア案件（法務AI / Python）</h3>
+          </header>
+          <p class="muted">「引用できて、評価できて、APIで渡せる」法務RAGの最小構成を、全工程で実装します。</p>
+          <ul class="checks">
+            <li><b>ハイブリッド検索</b>: SQLite FTS5（trigram BM25）＋文字bigram TF-IDF＋RRF</li>
+            <li><b>条文チャンク</b>: 条・項・号単位、版管理、改正差分（unified diff）</li>
+            <li><b>引用付き回答</b>: JSON構造化出力・citation検証・根拠なし時は「分かりません」</li>
+            <li><b>改正影響分析</b>: 改正条文→参照条文の展開→チェックリスト生成</li>
+            <li><b>API / MCP</b>: /v1/search, /v1/ask, /v1/impact ＋ MCP 3ツール</li>
+            <li><b>LLMOps 基本</b>: リクエストID・統一エラー・レート制限・APIキー・評価レポート</li>
+          </ul>
+          <p class="path">証拠: <code>src/evallab/rag/</code>, <code>src/evallab/api/</code>, <code>src/evallab/mcp_server.py</code></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" class="section section-alt">
+    <div class="wrap">
+      <p class="eyebrow">RESULTS</p>
+      <h2>評価結果</h2>
+      <p class="section-lead">実行結果は <code>reports/</code> から集約し、このページに表示しています。値はすべて手元のコマンドで再計測できます。</p>
+      <div id="provider-banner" class="banner" hidden></div>
+      <div class="grid-2 results-grid">
+        <article class="card">
+          <h3>Prompt Evaluation</h3>
+          <div id="prompt-results" class="result-body">
+            <p class="muted">読み込み中…</p>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Legal RAG Evaluation</h3>
+          <div id="legal-results" class="result-body">
+            <p class="muted">読み込み中…</p>
+          </div>
+        </article>
+      </div>
+      <p class="footnote" id="generated-at"></p>
+    </div>
+  </section>
+
+  <section id="architecture" class="section">
+    <div class="wrap">
+      <p class="eyebrow">ARCHITECTURE</p>
+      <h2>ひとつのコアに、評価とRAGとAPIを載せる</h2>
+      <div class="arch">
+        <div class="arch-col">
+          <div class="arch-box alt"><b>data/</b><br>prompt tasks（12件）<br>架空法令コーパス（3法令 × 2版）<br>評価クエリ16件</div>
+          <div class="arch-box alt"><b>reports/</b><br>prompt_eval_report.json/.md<br>legal_eval_report.json/.md</div>
+        </div>
+        <div class="arch-arrow" aria-hidden="true">→</div>
+        <div class="arch-col main">
+          <div class="arch-box core"><b>evallab（Python）</b>
+            <div class="arch-sub">
+              <span>llm/ mock・Ollama</span>
+              <span>judge/ 採点・Pairwise・κ・CI</span>
+              <span>prompt_eval/ 3変種ランナー</span>
+              <span>rag/ 索引・生成・diff・eval</span>
+              <span>api/ FastAPI</span>
+              <span>mcp_server/ 3ツール</span>
+            </div>
+          </div>
+        </div>
+        <div class="arch-arrow" aria-hidden="true">→</div>
+        <div class="arch-col">
+          <div class="arch-box"><b>interface</b><br>HTTP API (<code>/docs</code>)<br>MCP stdio<br>CLI</div>
+          <div class="arch-box alt"><b>site/</b><br>静的ポートフォリオ<br>Cloudflare Pages で公開</div>
+        </div>
+      </div>
+      <p class="muted center">LLMは <code>mock</code>（決定的・オフライン・テスト用）と <code>ollama</code>（ローカルの実モデル）を切替可能。外部APIキーや有料クラウドは不要です。</p>
+    </div>
+  </section>
+
+  <section id="api" class="section section-alt">
+    <div class="wrap">
+      <p class="eyebrow">INTERFACE</p>
+      <h2>API と MCP で、実装を外から呼べる形にする</h2>
+      <div class="grid-2">
+        <article class="card">
+          <h3>FastAPI エンドポイント</h3>
+          <ul class="endpoints">
+            <li><span class="method get">GET</span><code>/v1/health</code><span>稼働確認・版・索引件数</span></li>
+            <li><span class="method get">GET</span><code>/v1/search?q=委託先&amp;law_id=LAW-INFO</code><span>ハイブリッド検索（bm25 / vector / hybrid）</span></li>
+            <li><span class="method post">POST</span><code>/v1/ask</code><span>引用付き回答（JSONらせ・citation検証）</span></li>
+            <li><span class="method post">POST</span><code>/v1/impact</code><span>旧版→新版の差分と影響チェックリスト</span></li>
+          </ul>
+          <p class="muted small">共通エラー形式 <code>{"error": {"code","message","request_id"}}</code>、<code>X-Request-Id</code>、IP単位レート制限（429 + Retry-After）、任意の <code>X-API-Key</code> 保護。</p>
+<pre class="code"><code>curl "http://127.0.0.1:8000/v1/search?q=委託先&amp;law_id=LAW-INFO"
+curl -X POST http://127.0.0.1:8000/v1/ask \
+  -H "Content-Type: application/json" \
+  -d '{"question":"委託先の確認頻度は？","law_id":"LAW-INFO"}'</code></pre>
+        </article>
+        <article class="card">
+          <h3>MCP サーバ（3ツール）</h3>
+          <p class="muted">Claude Code / OpenCode などのMCPクライアントから、同じ索引を直接ツールとして呼べます。</p>
+          <ul class="endpoints">
+            <li><span class="method tool">tool</span><code>search_legal</code><span>条文のハイブリッド検索</span></li>
+            <li><span class="method tool">tool</span><code>ask_legal</code><span>引用付きの質問回答</span></li>
+            <li><span class="method tool">tool</span><code>impact_legal</code><span>改正差分・影響チェックリスト</span></li>
+          </ul>
+<pre class="code"><code>{
+  "mcpServers": {
+    "evallab-legal": {
+      "command": "python",
+      "args": ["-m", "evallab.cli", "mcp"]
+    }
+  }
+}</code></pre>
+          <h3 class="mt">プロンプト評価のCLI</h3>
+<pre class="code"><code># オフラインの決定的モックで動作確認
+python -m evallab.cli prompt-eval
+
+# ローカルの実モデルで実測（要 Ollama）
+python -m evallab.cli prompt-eval --provider ollama --model gemma3:4b</code></pre>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="start" class="section">
+    <div class="wrap">
+      <p class="eyebrow">REPRODUCE</p>
+      <h2>ローカルPCだけで、ゼロ円で再現する</h2>
+      <ol class="steps">
+        <li><b>セットアップ</b>: Python 3.11+ を用意し、<code>pip install -e ".[dev]"</code>（または <code>uv sync</code>）。</li>
+        <li><b>テスト</b>: <code>pytest -q</code>。索引・検索・RAG回答・diff・API・MCP・Judge指標の29テスト。</li>
+        <li><b>評価とサイトデータ更新</b>: <code>python -m evallab.cli all</code>。モックで即実行、<code>--provider ollama --model &lt;model&gt;</code> で実測。</li>
+        <li><b>APIを起動</b>: <code>python -m evallab.cli serve</code> → <code>http://127.0.0.1:8000/docs</code>。</li>
+        <li><b>MCP</b>: <code>python -m evallab.cli mcp</code> をクライアント設定に登録。</li>
+        <li><b>サイト確認</b>: <code>python -m http.server 8080 -d site</code> → <code>http://127.0.0.1:8080</code>。</li>
+      </ol>
+      <p class="muted">公開サイト（このページ）は <code>site/</code> を Cloudflare Pages にそのままデプロイできます（例: <code>npx wrangler pages deploy site --project-name evallab-portfolio</code>）。</p>
+    </div>
+  </section>
+
+  <section id="limits" class="section section-alt">
+    <div class="wrap">
+      <p class="eyebrow">HONEST LIMITS</p>
+      <h2>できていること / まだのこと</h2>
+      <div class="grid-2">
+        <article class="card">
+          <h3>できていること</h3>
+          <ul class="checks">
+            <li>プロンプト3変種の評価ループと、Judgeの位置入れ替え一貫性の計測</li>
+            <li>SQLite FTS5 + TF-IDF のハイブリッド検索と、Recall/MRR/nDCG の評価</li>
+            <li>引用検証付きRAG回答、改正差分と参照条文の影響チェックリスト</li>
+            <li>FastAPIの入力検証・エラー形式・レート制限・APIキー・リクエストID</li>
+            <li>MCP 3ツール、CLI、29テスト、Cloudflare Pages 向け静的サイト</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>まだ・注意点</h3>
+          <ul class="dots">
+            <li>法務コーパスは評価用の<b>架空のサンプル条文</b>。実法改正データの取り込み（e-Gov法令API等）は未実装。</li>
+            <li>ベクトル検索は文字bigram TF-IDF。埋め込みモデル（fastembed等）・クロスエンコーダのリランクは未導入。</li>
+            <li>OCR（スキャンPDF・表組み）、LLMOpsトレース基盤（Phoenix等）は次段階。</li>
+            <li><code>provider=mock</code> の数値はパイプライン確認用のダミー。プロンプト評価の実測は Ollama など実モデルで再実行が必要。</li>
+            <li>評価クエリ16件・タスク12件は小規模。結論はデモ用で、統計的な一般化には件数拡充が必要。</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <b>evallab</b>
+      <p class="muted small">プロンプト評価ワークベンチ × 法務RAGミニコパイロット。ローカルファースト・ゼロ円構成。</p>
+    </div>
+    <p class="muted small">© evallab · 静的サイト（Cloudflare Pages）</p>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

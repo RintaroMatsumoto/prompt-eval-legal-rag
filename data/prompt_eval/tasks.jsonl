@@ -1,0 +1,12 @@
+{"id": "E01", "task": "email_triage", "input": "請求書の金額が先月と違います。二重請求ではないか確認してください。", "expected": {"category": "billing", "urgency": "normal", "summary": "請求金額の相違（二重請求の疑い）の確認依頼", "reply_points": ["金額差異の確認", "該当月の明細案内"]}}
+{"id": "E02", "task": "email_triage", "input": "サービスが昨日から全くつながらず、業務が止まっています。至急対応してください。", "expected": {"category": "technical", "urgency": "high", "summary": "サービス障害による業務停止・至急対応依頼", "reply_points": ["障害状況の確認", "復旧見込みの案内"]}}
+{"id": "E03", "task": "email_triage", "input": "来月で契約を解約したいです。手続き方法を教えてください。", "expected": {"category": "cancellation", "urgency": "normal", "summary": "契約解約の手続き方法の確認", "reply_points": ["解約手順の案内", "受付期限の確認"]}}
+{"id": "E04", "task": "email_triage", "input": "ログイン画面でエラーコードE502が出てログインできません。", "expected": {"category": "technical", "urgency": "normal", "summary": "エラーE502によるログイン不可", "reply_points": ["エラーコードの確認", "対処手順の案内"]}}
+{"id": "E05", "task": "email_triage", "input": "料金プランの変更方法と、変更後の請求開始月を知りたいです。", "expected": {"category": "billing", "urgency": "normal", "summary": "料金プラン変更方法と請求開始月の確認", "reply_points": ["変更手順の案内", "請求開始月の説明"]}}
+{"id": "E06", "task": "email_triage", "input": "先日申し込んだ解約がまだ反映されていません。至急確認してください。", "expected": {"category": "cancellation", "urgency": "high", "summary": "解約申し込みの未反映・至急確認依頼", "reply_points": ["申し込み状況の確認", "反映時期の案内"]}}
+{"id": "E07", "task": "email_triage", "input": "契約担当者の変更手続きについて書類を教えてください。", "expected": {"category": "other", "urgency": "normal", "summary": "契約担当者変更の必要書類の確認", "reply_points": ["必要書類の案内", "提出方法の説明"]}}
+{"id": "E08", "task": "email_triage", "input": "管理画面のデータが消えました。復旧をお願いします。急いでいます。", "expected": {"category": "technical", "urgency": "high", "summary": "管理画面データ消失の復旧依頼（至急）", "reply_points": ["状況確認", "復旧作業・見込みの案内"]}}
+{"id": "E09", "task": "email_triage", "input": "領収書の再発行はできますか。", "expected": {"category": "billing", "urgency": "normal", "summary": "領収書の再発行可否の確認", "reply_points": ["再発行の可否", "申請方法の案内"]}}
+{"id": "E10", "task": "email_triage", "input": "無料トライアルを解約したいのですが、期限はいつですか。", "expected": {"category": "cancellation", "urgency": "normal", "summary": "無料トライアル解約の期限確認", "reply_points": ["解約期限の案内", "手続き方法の説明"]}}
+{"id": "E11", "task": "email_triage", "input": "APIの認証エラーが解消せず、連携が止まっています。至急です。", "expected": {"category": "technical", "urgency": "high", "summary": "API認証エラーによる連携停止（至急）", "reply_points": ["認証設定の確認", "代替・復旧案内"]}}
+{"id": "E12", "task": "email_triage", "input": "請求先住所を変更したいです。", "expected": {"category": "billing", "urgency": "normal", "summary": "請求先住所の変更希望", "reply_points": ["変更手続きの案内", "反映時期の説明"]}}

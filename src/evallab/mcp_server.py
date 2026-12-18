@@ -2,7 +2,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.fastmcp import FastMCP
+except ModuleNotFoundError:  # mcp 2.x renamed FastMCP to MCPServer
+    from mcp.server.mcpserver import MCPServer as FastMCP
 
 from .llm import LLMClient, get_client
 from .rag import LegalIndex, answer_question, find_law, impact_analysis, load_laws
